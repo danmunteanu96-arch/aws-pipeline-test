@@ -4,10 +4,56 @@ phases:
   install:
     runtime-versions:
       nodejs: 26
+    commands:
+      - echo '[INSTALL] Node.js runtime selected; no dependencies to install.'
+      - node --version
+  pre_build:
+    commands:
+      - echo '[PRE_BUILD] Checking index.html and server.js.'
+      - test -s index.html || { echo '[PRE_BUILD] FAIL - index.html is missing or empty.' >&2; exit 1; }
+      - node --check server.js || { echo '[PRE_BUILD] FAIL - server.js is missing or invalid.' >&2; exit 1; }
+      - echo '[PRE_BUILD] PASS - Application files are ready.'
   build:
     commands:
-      - test -s index.html
-      - node --check server.js
+      - |
+        (
+          set -e
+          test_dir=$(mktemp -d)
+          echo '[TEST] Starting the app on port 5055.'
+          PORT=5055 node server.js > "$test_dir/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; rm -rf -- "$test_dir"' EXIT
+
+          echo '[TEST] Requesting GET / and checking the response.'
+          for attempt in {1..15}; do
+            if status=$(curl --silent --max-time 2 --output "$test_dir/body.html" --write-out '%{http_code}' http://127.0.0.1:5055/); then
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$status" != '200' ]; then
+            echo "[TEST] FAIL - Expected HTTP 200, got ${status:-no response}. Server log:" >&2
+            cat "$test_dir/server.log" >&2
+            exit 1
+          fi
+          if ! cmp -s index.html "$test_dir/body.html"; then
+            echo '[TEST] FAIL - The HTTP 200 response did not match index.html.' >&2
+            exit 1
+          fi
+          echo '[TEST] PASS - GET / returned HTTP 200 and the contents of index.html.'
+        )
+  post_build:
+    commands:
+      - |
+        if [ "${CODEBUILD_BUILD_SUCCEEDING:-0}" = '1' ]; then
+          echo '[POST_BUILD] PASS - Checks complete. Artifact files are index.html and server.js.'
+        else
+          echo '[POST_BUILD] FAIL - Review the failed check above.' >&2
+        fi
 
 artifacts:
   files:
