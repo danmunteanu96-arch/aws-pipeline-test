@@ -1,540 +1,145 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexandru Moraru — Full-Stack TypeScript &amp; AWS Cloud Engineer</title>
-  <meta name="description" content="Digital business card & architecture profile for a Full-Stack Developer specializing in TypeScript, AWS, NestJS, and Next.js." />
+  <meta name="description" content="Engineering portfolio for a full-stack developer specializing in TypeScript, AWS, NestJS, and Next.js." />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind utilities for the existing editor and toast -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#07090e',
-            surface: '#0d111a',
-            card: '#111724',
-            tsBlue: '#3178c6',
-            awsAmber: '#ff9900',
-            cyanGlow: '#22d3ee',
-          },
-        },
-      },
-    };
-  </script>
 
-  <style>
-    /* Base Dark Tech Environment & Ambient Glow */
-    :root {
-      --mouse-x: 50%;
-      --mouse-y: 50%;
-    }
+<style>
+:root{color-scheme:light;--ink:#161e2d;--muted:#526071;--line:#dfe3e8;--surface:#f7f8fa;--blue:#005ea8;--orange:#ec7211;--navy:#161e2d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #1685d5;outline-offset:3px}[hidden]{display:none!important}
+.topbar{height:58px;display:flex;align-items:center;gap:17px;padding:0 25px;background:var(--navy);color:#fff}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #79889b;border-radius:7px;color:#ffad59;font:700 13px ui-monospace,monospace}.brand{font-weight:650;letter-spacing:.01em}
+.breadcrumb{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:43px;padding:7px 25px;font-size:13px;color:var(--muted);background:#fff}.breadcrumb strong{color:var(--ink);font-weight:600}.breadcrumb span:nth-child(2){color:#6b7583}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 101px)}aside{padding:24px 14px;background:var(--surface);border-right:1px solid var(--line)}.nav-label{margin:0 0 10px 12px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}nav{display:grid;gap:4px}nav button{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:9px 11px;border:0;border-left:3px solid transparent;border-radius:0 5px 5px 0;background:transparent;color:#3c4b5d;transition:background-color 150ms,border-color 150ms,color 150ms}nav button svg{width:17px;height:17px;flex:none}nav button:hover{background:#ebeff4}nav button[aria-current="page"]{font-weight:650;color:var(--blue);background:#e8f2fb;border-left-color:#0972d3}
+main{min-width:0}.profile{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:#f8fafc}.profile::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#b2d9fa88,transparent 76%);opacity:0;transition:opacity 200ms ease}.profile[data-spotlight]::before{opacity:1}.profile-inner,.content{max-width:1240px;margin:auto;padding-inline:clamp(22px,5vw,70px)}.profile-inner{padding-block:47px 37px}.profile-line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:#41536a}.eyebrow::before{content:"";width:19px;height:3px;background:var(--orange)}p{margin:0}.role{color:#42536a;font-size:clamp(15px,2vw,19px)}.primary{border:1px solid var(--orange);border-radius:6px;background:#ff9900;color:#161e2d;padding:9px 16px;font-size:14px;font-weight:700;transition:background-color 150ms}.primary:hover{background:#ffb147}
+.content{padding-block:30px 38px}p.intro{color:var(--muted);max-width:72ch}.table{width:100%;border-collapse:collapse;text-align:left}.table th,.table td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}.table thead th{font-size:12px;background:var(--surface);color:#3c4b5d;border-top:1px solid var(--line);letter-spacing:.025em}.table tbody th{font-size:14px;font-weight:650;width:28%;white-space:nowrap}.table td{color:#42536a;font-size:14px}.table tbody tr:hover{background:#f8fafc}.projects{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.projects li{padding:14px 0;border-bottom:1px solid var(--line)}.projects p{color:var(--muted);font-size:14px}
+@media(max-width:720px){.shell{display:block}aside{padding:6px 12px;border-right:0;border-bottom:1px solid var(--line)}.nav-label{display:none}nav{display:flex;gap:2px;flex-wrap:wrap}nav button{width:auto;border-left:0;border-bottom:3px solid transparent;border-radius:5px 5px 0 0;padding:8px 10px}nav button[aria-current="page"]{border-bottom-color:#0972d3}.profile-inner{padding-block:26px}.table tbody th{white-space:normal;min-width:90px}.table th,.table td{padding:10px 8px}.topbar,.breadcrumb{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}.profile::before{display:none}}
 
-    body {
-      background-color: #07090e;
-      color: #f1f5f9;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Subtle technical grid background */
-    .bg-tech-grid {
-      background-size: 36px 36px;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-    }
-
-    /* Interactive 3D Card & Cursor Spotlight */
-    .card-stage {
-      perspective: 1400px;
-    }
-
-    .vizit-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-      background: linear-gradient(155deg, rgba(19, 26, 41, 0.88) 0%, rgba(10, 14, 23, 0.94) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(56, 189, 248, 0.06) inset;
-    }
-
-    /* Dynamic cursor-following radial spotlight */
-    .vizit-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        520px circle at var(--mouse-x) var(--mouse-y),
-        rgba(56, 189, 248, 0.12),
-        rgba(255, 153, 0, 0.04) 35%,
-        transparent 70%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      z-index: 1;
-    }
-
-    .vizit-card:hover::before {
-      opacity: 1;
-    }
-
-    /* Top metallic gradient edge highlight */
-    .card-top-accent {
-      background: linear-gradient(90deg, #3178c6 0%, #22d3ee 48%, #ff9900 100%);
-    }
-
-    /* Smooth tab panel fade-in */
-    .tab-panel {
-      animation: panelFade 0.25s ease-out forwards;
-    }
-
-    @keyframes panelFade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Status pulse */
-    @keyframes pulseDot {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.45);
-        opacity: 0.45;
-      }
-    }
-
-    .status-pulse {
-      animation: pulseDot 2.2s infinite ease-in-out;
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0e17;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-  </style>
+/* Portfolio details and controls. */
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+.profile h1{margin:10px 0 8px;font-size:clamp(30px,5vw,49px);line-height:1.13;letter-spacing:-.045em;font-weight:750}
+.tab-panel h2{margin:0 0 5px;font-size:24px;letter-spacing:-.025em;font-weight:700}
+.tab-panel h3{margin:26px 0 8px;font-size:17px;font-weight:700}
+.topbar{gap:12px}.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:16px}
+.topbar #headerHandle{font-size:12px;color:#cad5e1}
+.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #8a9bad;border-radius:6px;background:#fff;color:#25395a;font-size:13px;font-weight:650;line-height:1.25;text-decoration:none;transition:background-color 150ms,border-color 150ms}
+.secondary:hover{background:#edf5fd;border-color:#0972d3}
+.topbar .secondary{background:transparent;border-color:#79889b;color:#fff;white-space:nowrap}
+.topbar .secondary:hover{background:#344255;border-color:#b4c6d9}
+.meta,.contact-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.meta{margin-top:13px;color:#465970;font-size:13px}
+.availability{display:inline-flex;align-items:center;gap:6px;color:#166343;font-weight:650}
+.availability::before{content:"";width:7px;height:7px;border-radius:50%;background:#168652}
+.tab-panel:not([hidden]){animation:section-enter 180ms ease-out}
+@keyframes section-enter{from{opacity:.78;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.project-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin-bottom:4px}
+.project-stat{color:#166343;font-size:12px;font-weight:700}
+.projects .project-stack{margin-top:5px;font-size:12px;color:#42536a}
+.contact-table{margin-top:16px}
+.contact-table td{overflow-wrap:anywhere}
+.contact-actions{margin-top:16px}
+.contact-actions button:first-child{color:var(--blue);border-color:#0972d3}
+.content-footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+#customizeModal.hidden{display:none}
+@media(max-width:580px){.topbar #headerHandle{display:none}.topbar .brand{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.tab-panel:not([hidden]){animation:none}}
+</style>
 </head>
-<body class="bg-tech-grid relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-cyan-500/30 selection:text-cyan-200">
-
-  <!-- Ambient Background Orbs -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-    <div class="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-blue-600/15 blur-[120px]"></div>
-    <div class="absolute top-1/3 -right-28 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]"></div>
-    <div class="absolute -bottom-36 left-1/3 h-80 w-80 rounded-full bg-amber-500/10 blur-[120px]"></div>
-  </div>
-
-  <!-- Top Utility Bar (Discreet Customize Button) -->
-  <header class="relative z-20 w-full max-w-2xl flex items-center justify-between mb-4 px-1">
-    <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
-      <span class="inline-block w-2 h-2 rounded-full bg-cyan-400"></span>
+<body>
+  <header class="topbar">
+    <span id="avatarInitials" class="brand-mark" aria-hidden="true">AM</span>
+    <span class="brand">Engineering portfolio</span>
+    <div class="topbar-actions">
       <span id="headerHandle">@alexmoraru.dev</span>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <button
-        id="openCustomizeBtn"
-        type="button"
-        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-400/50 hover:text-white transition-all shadow-sm"
-        title="Customize card details & export HTML"
-      >
-        <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-        </svg>
-        <span>Customize Card</span>
-      </button>
+      <button type="button" id="openCustomizeBtn" class="secondary">Customize profile</button>
     </div>
   </header>
-
-  <!-- Main Interactive Digital Business Card Stage -->
-  <main class="card-stage relative z-10 w-full max-w-2xl">
-    <article id="vizitCard" class="vizit-card rounded-3xl overflow-hidden">
-      <!-- Top Gradient Bar (TypeScript Blue -> Cyan -> AWS Amber) -->
-      <div class="card-top-accent h-1.5 w-full"></div>
-
-      <div class="relative z-10 p-6 sm:p-8 md:p-9">
-        <!-- Card Header: Avatar, Identity, Availability -->
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
-          <div class="flex items-start gap-4">
-            <!-- Geometric Monogram / Developer Avatar -->
-            <div class="relative shrink-0">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-500/20 via-cyan-500/15 to-amber-500/20 border border-slate-700/80 flex items-center justify-center shadow-inner">
-                <span id="avatarInitials" class="font-mono text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-br from-white via-cyan-200 to-amber-300 bg-clip-text text-transparent">
-                  AM
-                </span>
-              </div>
-              <!-- AWS Certified / Cloud Badge Dot -->
-              <span
-                class="absolute -bottom-1.5 -right-1.5 rounded-lg bg-slate-950 border border-amber-500/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400 shadow"
-                title="AWS Cloud & TypeScript Specialist"
-              >
-                AWS
-              </span>
-            </div>
-
-            <!-- Name, Role & Location -->
+  <div class="breadcrumb"><span>Portfolio</span><span aria-hidden="true">›</span><strong id="current-section">Overview</strong></div>
+  <div id="portfolio-shell" class="shell">
+    <aside><p class="nav-label">Portfolio</p><nav aria-label="Portfolio sections">
+<button type="button" data-section="overview" aria-controls="panel-overview" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
+<button type="button" data-section="architecture" aria-controls="panel-architecture"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="8" height="5" rx="1"/><rect x="14" y="16" width="8" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg>Architecture</button>
+<button type="button" data-section="connect" aria-controls="panel-connect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Connect</button>
+</nav></aside>
+    <main>
+      <div class="profile">
+        <div class="profile-inner">
+          <p class="eyebrow">Cloud &amp; application engineering</p>
+          <div class="profile-line">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h1 id="profileName" class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  Alexandru Moraru
-                </h1>
-                <span class="inline-flex items-center rounded-md bg-blue-500/10 border border-blue-400/25 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-300">
-                  TS / Cloud
-                </span>
-              </div>
-
-              <p id="profileRole" class="mt-1 text-sm sm:text-base font-medium text-cyan-300/95">
-                Full-Stack TypeScript &amp; AWS Cloud Engineer
-              </p>
-
-              <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
-                    <circle cx="12" cy="11" r="2.5" />
-                  </svg>
-                  <span id="profileLocation">Chișinău, Moldova · Remote</span>
-                </span>
-                <span class="text-slate-600 hidden sm:inline">•</span>
-                <span class="font-mono text-slate-400" id="profileExperience">7+ yrs shipping prod</span>
+              <h1 id="profileName">Alexandru Moraru</h1>
+              <p id="profileRole" class="role">Full-Stack TypeScript &amp; AWS Cloud Engineer</p>
+              <div class="meta">
+                <span id="profileLocation">Chișinău, Moldova · Remote</span>
+                <span class="availability" id="profileAvailability">Available for Senior Roles</span>
               </div>
             </div>
-          </div>
-
-          <!-- Availability Pill -->
-          <div class="self-start sm:self-auto shrink-0">
-            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
-              <span class="relative flex h-2 w-2">
-                <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span id="profileAvailability">Available for Senior Roles</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Navigation Tabs -->
-        <nav aria-label="Card sections" class="mt-6 border-b border-slate-800/90 flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            data-tab="overview"
-            class="tab-btn active-tab relative px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl text-white bg-slate-800/60 border border-b-0 border-slate-700/70 transition-all"
-          >
-            Overview &amp; Stack
-          </button>
-          <button
-            type="button"
-            data-tab="architecture"
-            class="tab-btn relative px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl text-slate-400 hover:text-slate-200 border border-b-0 border-transparent transition-all"
-          >
-            Architecture &amp; Impact
-          </button>
-          <button
-            type="button"
-            data-tab="connect"
-            class="tab-btn relative px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl text-slate-400 hover:text-slate-200 border border-b-0 border-transparent transition-all"
-          >
-            Direct &amp; QR
-          </button>
-        </nav>
-
-        <!-- TAB 1: OVERVIEW & CORE STACK -->
-        <section id="panel-overview" class="tab-panel pt-5 space-y-5">
-          <p id="profileBio" class="text-sm sm:text-[15px] leading-relaxed text-slate-300">
-            I architect end-to-end TypeScript applications and resilient cloud-native backends on AWS. From high-throughput <span class="text-white font-medium">NestJS</span> microservices and <span class="text-white font-medium">Next.js</span> web platforms to Infrastructure-as-Code with <span class="text-amber-300 font-medium">AWS CDK</span>, I turn complex product requirements into fast, observable production systems.
-          </p>
-
-          <!-- Core Stack Categories -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Backend & Frontend TypeScript -->
-            <div class="rounded-2xl border border-slate-800/90 bg-slate-950/55 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-blue-300 font-semibold">
-                  TypeScript &amp; App Layer
-                </span>
-                <span class="font-mono text-[10px] text-slate-500">Full-Stack</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="rounded-lg bg-blue-500/15 border border-blue-400/25 px-2.5 py-1 font-mono text-xs text-blue-200">TypeScript</span>
-                <span class="rounded-lg bg-rose-500/10 border border-rose-400/25 px-2.5 py-1 font-mono text-xs text-rose-200">NestJS</span>
-                <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 font-mono text-xs text-slate-100">Next.js</span>
-                <span class="rounded-lg bg-cyan-500/10 border border-cyan-400/25 px-2.5 py-1 font-mono text-xs text-cyan-200">React</span>
-                <span class="rounded-lg bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-1 font-mono text-xs text-emerald-200">Node.js</span>
-                <span class="rounded-lg bg-slate-800/80 border border-slate-700/70 px-2.5 py-1 font-mono text-xs text-slate-300">GraphQL / REST</span>
-              </div>
-            </div>
-
-            <!-- AWS Cloud & Data -->
-            <div class="rounded-2xl border border-slate-800/90 bg-slate-950/55 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
-                  AWS Cloud &amp; Data
-                </span>
-                <span class="font-mono text-[10px] text-slate-500">IaC &amp; DevOps</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="rounded-lg bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 font-mono text-xs text-amber-200">AWS CDK</span>
-                <span class="rounded-lg bg-amber-500/10 border border-amber-400/20 px-2.5 py-1 font-mono text-xs text-amber-100">Lambda</span>
-                <span class="rounded-lg bg-amber-500/10 border border-amber-400/20 px-2.5 py-1 font-mono text-xs text-amber-100">ECS Fargate</span>
-                <span class="rounded-lg bg-slate-800/80 border border-slate-700/70 px-2.5 py-1 font-mono text-xs text-slate-200">DynamoDB</span>
-                <span class="rounded-lg bg-slate-800/80 border border-slate-700/70 px-2.5 py-1 font-mono text-xs text-slate-200">RDS / PostgreSQL</span>
-                <span class="rounded-lg bg-slate-800/80 border border-slate-700/70 px-2.5 py-1 font-mono text-xs text-slate-300">SQS · S3 · Redis</span>
-                <span class="rounded-lg bg-slate-800/80 border border-slate-700/70 px-2.5 py-1 font-mono text-xs text-slate-300">CodePipeline · Docker</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: FEATURED ARCHITECTURE / CASE STUDIES -->
-        <section id="panel-architecture" class="tab-panel hidden pt-5 space-y-3.5">
-          <!-- Case Study 1 -->
-          <div class="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 hover:border-cyan-500/35 transition-colors">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-semibold text-white">
-                Event-Driven FinTech Ledger &amp; Payment Engine
-              </h2>
-              <span class="rounded-md bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
-                99.99% Uptime · &lt;45ms p95
-              </span>
-            </div>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Designed an idempotent transaction pipeline using NestJS workers on ECS Fargate, SQS FIFO queues, and DynamoDB streams with automated zero-downtime blue/green deployments via AWS CDK.
-            </p>
-            <div class="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">NestJS</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">AWS CDK</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">ECS Fargate</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">SQS · DynamoDB</span>
-            </div>
-          </div>
-
-          <!-- Case Study 2 -->
-          <div class="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 hover:border-cyan-500/35 transition-colors">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-semibold text-white">
-                Multi-Tenant SaaS Analytics Portal
-              </h2>
-              <span class="rounded-md bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
-                -62% Cloud Cost
-              </span>
-            </div>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Built a Next.js App Router dashboard backed by PostgreSQL (RDS Proxy), ElastiCache Redis, and Cognito tenant isolation—cutting API latency and EC2 overhead via serverless burst scaling.
-            </p>
-            <div class="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Next.js</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">TypeScript</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">RDS PostgreSQL</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Lambda · Redis</span>
-            </div>
-          </div>
-
-          <!-- Case Study 3 -->
-          <div class="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 hover:border-cyan-500/35 transition-colors">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-semibold text-white">
-                Automated CI/CD &amp; Secrets Governance Platform
-              </h2>
-              <span class="rounded-md bg-amber-500/10 border border-amber-400/25 px-2 py-0.5 font-mono text-[11px] text-amber-300">
-                4x Faster Deploys
-              </span>
-            </div>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Standardized monorepo builds with AWS CodePipeline, CodeBuild S3 dependency caching, KMS envelope encryption, and automated Secrets Manager rotation across staging and production accounts.
-            </p>
-            <div class="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">CodePipeline</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">CodeBuild</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Secrets Manager</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">IAM · KMS</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: DIRECT CONTACT & SCANNABLE V-CARD -->
-        <section id="panel-connect" class="tab-panel hidden pt-5">
-          <div class="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div class="space-y-2.5 w-full">
-              <div class="text-xs font-mono uppercase tracking-wider text-cyan-400">Direct Contact Endpoints</div>
-              <div class="space-y-2 text-xs sm:text-sm">
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-                  <span class="text-slate-400">Email</span>
-                  <span id="displayEmail" class="font-mono text-slate-100 select-all">alex.moraru@cloudstack.dev</span>
-                </div>
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-                  <span class="text-slate-400">Phone</span>
-                  <span id="displayPhone" class="font-mono text-slate-100 select-all">+373 69 555 019</span>
-                </div>
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-                  <span class="text-slate-400">Website</span>
-                  <span id="displayWebsite" class="font-mono text-cyan-300">https://alexmoraru.dev</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Decorative Geometric Tech Matrix / Card Badge -->
-            <div class="shrink-0 flex flex-col items-center">
-              <div class="w-28 h-28 rounded-2xl bg-slate-900 border border-slate-700/80 p-2.5 flex flex-col items-center justify-center relative overflow-hidden">
-                <!-- Crisp SVG Digital Pass Matrix -->
-                <svg class="w-full h-full text-cyan-300" viewBox="0 0 100 100" fill="none" aria-label="Digital Contact Pass Graphic">
-                  <rect x="6" y="6" width="26" height="26" rx="5" stroke="currentColor" stroke-width="5" />
-                  <rect x="14" y="14" width="10" height="10" rx="2" fill="#38bdf8" />
-                  <rect x="68" y="6" width="26" height="26" rx="5" stroke="currentColor" stroke-width="5" />
-                  <rect x="76" y="14" width="10" height="10" rx="2" fill="#ff9900" />
-                  <rect x="6" y="68" width="26" height="26" rx="5" stroke="currentColor" stroke-width="5" />
-                  <rect x="14" y="76" width="10" height="10" rx="2" fill="#3178c6" />
-                  <rect x="42" y="10" width="8" height="8" rx="1.5" fill="currentColor" />
-                  <rect x="54" y="22" width="8" height="8" rx="1.5" fill="#ff9900" />
-                  <rect x="42" y="42" width="16" height="16" rx="3" fill="#38bdf8" />
-                  <rect x="10" y="44" width="12" height="8" rx="1.5" fill="currentColor" />
-                  <rect x="72" y="44" width="18" height="8" rx="1.5" fill="currentColor" />
-                  <rect x="42" y="70" width="8" height="20" rx="1.5" fill="currentColor" />
-                  <rect x="58" y="68" width="14" height="10" rx="1.5" fill="#ff9900" />
-                  <rect x="78" y="80" width="14" height="12" rx="2" fill="#3178c6" />
-                </svg>
-              </div>
-              <span class="mt-1.5 font-mono text-[10px] text-slate-400">Save via vCard (.vcf)</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Primary Action Bar: Copy Email & Download vCard -->
-        <div class="mt-6 pt-5 border-t border-slate-800/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <!-- One-Click Copy Email -->
-            <button
-              id="copyEmailBtn"
-              type="button"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 hover:from-blue-500 hover:to-cyan-400 active:scale-[0.99] transition-all"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-              </svg>
-              <span>Copy Email</span>
-            </button>
-
-            <!-- One-Click Download vCard (.vcf) -->
-            <button
-              id="downloadVcardBtn"
-              type="button"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 hover:bg-amber-500/20 hover:border-amber-400/60 active:scale-[0.99] transition-all"
-            >
-              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span>Save Contact (.vcf)</span>
-            </button>
-          </div>
-
-          <!-- Social & Developer Links -->
-          <div class="flex items-center justify-center sm:justify-end gap-2">
-            <!-- GitHub -->
-            <a
-              id="linkGithub"
-              href="https://github.com/alexmoraru"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              title="GitHub"
-              class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 hover:text-white hover:border-slate-600 hover:bg-slate-800 transition-all"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-            </a>
-
-            <!-- LinkedIn -->
-            <a
-              id="linkLinkedin"
-              href="https://linkedin.com/in/alexmoraru"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              title="LinkedIn"
-              class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 hover:text-blue-400 hover:border-blue-500/40 hover:bg-slate-800 transition-all"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-            </a>
-
-            <!-- Telegram -->
-            <a
-              id="linkTelegram"
-              href="https://t.me/alexmoraru_dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram Message"
-              title="Telegram"
-              class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 hover:bg-slate-800 transition-all"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-              </svg>
-            </a>
-
-            <!-- Direct Mailto -->
-            <a
-              id="linkMailto"
-              href="mailto:alex.moraru@cloudstack.dev"
-              aria-label="Send Email"
-              title="Send Email"
-              class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 hover:text-amber-300 hover:border-amber-500/40 hover:bg-slate-800 transition-all"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="16" rx="3" />
-                <path d="M22 7l-10 6L2 7" />
-              </svg>
-            </a>
+            <button class="primary" type="button" id="viewArchitecture">View architecture <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>
-    </article>
-  </main>
 
-  <!-- Subtle Footer Hint -->
-  <footer class="relative z-10 mt-5 text-center text-[11px] font-mono text-slate-500">
-    Built with TypeScript-first craftsmanship · Hosted on AWS
-  </footer>
+      <div class="content">
+        <section id="panel-overview" class="tab-panel" aria-labelledby="heading-overview">
+          <h2 id="heading-overview" tabindex="-1">Overview</h2>
+          <p id="profileBio" class="intro">I architect end-to-end TypeScript applications and resilient cloud-native backends on AWS. From high-throughput NestJS microservices and Next.js web platforms to Infrastructure-as-Code with AWS CDK, I turn complex product requirements into fast, observable production systems.</p>
+          <h3>Technical focus</h3>
+          <table class="table"><thead><tr><th scope="col">Area</th><th scope="col">Tools and platforms</th></tr></thead><tbody><tr><th scope="row">Application development</th><td>TypeScript, NestJS, Next.js, React, Node.js, GraphQL, REST</td></tr><tr><th scope="row">Cloud infrastructure</th><td>AWS CDK, Lambda, ECS Fargate, SQS, S3</td></tr><tr><th scope="row">Data &amp; delivery</th><td>DynamoDB, RDS / PostgreSQL, Redis, Docker, CodePipeline</td></tr></tbody></table>
+        </section>
+        <section id="panel-architecture" class="tab-panel" aria-labelledby="heading-architecture" hidden>
+          <h2 id="heading-architecture" tabindex="-1">Architecture</h2>
+          <p class="intro">Selected projects across cloud infrastructure, application delivery, and data systems.</p>
+          <ul class="projects">
+            <li>
+              <div class="project-heading"><strong>Event-Driven FinTech Ledger &amp; Payment Engine</strong><span class="project-stat">99.99% Uptime · &lt;45ms p95</span></div>
+              <p>Designed an idempotent transaction pipeline using NestJS workers on ECS Fargate, SQS FIFO queues, and DynamoDB streams with automated zero-downtime blue/green deployments via AWS CDK.</p>
+              <p class="project-stack">NestJS · AWS CDK · ECS Fargate · SQS · DynamoDB</p>
+            </li>
+            <li>
+              <div class="project-heading"><strong>Multi-Tenant SaaS Analytics Portal</strong><span class="project-stat">-62% Cloud Cost</span></div>
+              <p>Built a Next.js App Router dashboard backed by PostgreSQL (RDS Proxy), ElastiCache Redis, and Cognito tenant isolation—cutting API latency and EC2 overhead via serverless burst scaling.</p>
+              <p class="project-stack">Next.js · TypeScript · RDS PostgreSQL · Lambda · Redis</p>
+            </li>
+            <li>
+              <div class="project-heading"><strong>Automated CI/CD &amp; Secrets Governance Platform</strong><span class="project-stat">4x Faster Deploys</span></div>
+              <p>Standardized monorepo builds with AWS CodePipeline, CodeBuild S3 dependency caching, KMS envelope encryption, and automated Secrets Manager rotation across staging and production accounts.</p>
+              <p class="project-stack">CodePipeline · CodeBuild · Secrets Manager · IAM · KMS</p>
+            </li>
+          </ul>
+        </section>
+        <section id="panel-connect" class="tab-panel" aria-labelledby="heading-connect" hidden>
+          <h2 id="heading-connect" tabindex="-1">Connect</h2>
+          <p class="intro">Get in touch or save the contact details for later.</p>
+          <table class="table contact-table" aria-label="Contact details">
+            <tbody>
+              <tr><th scope="row">Email</th><td id="displayEmail">alex.moraru@cloudstack.dev</td></tr>
+              <tr><th scope="row">Phone</th><td id="displayPhone">+373 69 555 019</td></tr>
+              <tr><th scope="row">Website</th><td id="displayWebsite">https://alexmoraru.dev</td></tr>
+            </tbody>
+          </table>
+          <div class="contact-actions">
+            <button id="copyEmailBtn" type="button" class="secondary">Copy email</button>
+            <button id="downloadVcardBtn" type="button" class="secondary">Save contact (.vcf)</button>
+            <a id="linkGithub" href="https://github.com/alexmoraru" target="_blank" rel="noopener noreferrer" class="secondary">GitHub</a>
+            <a id="linkLinkedin" href="https://linkedin.com/in/alexmoraru" target="_blank" rel="noopener noreferrer" class="secondary">LinkedIn</a>
+            <a id="linkTelegram" href="https://t.me/alexmoraru_dev" target="_blank" rel="noopener noreferrer" class="secondary">Telegram</a>
+            <a id="linkMailto" href="mailto:alex.moraru@cloudstack.dev" class="secondary">Send email</a>
+          </div>
+        </section>
+        <footer class="content-footer">Built with TypeScript-first craftsmanship · Hosted on AWS</footer>
+      </div>
+    </main>
+  </div>
 
   <!-- Toast Notification Banner -->
   <div
@@ -549,7 +154,7 @@
     <span id="toastMessage">Copied to clipboard</span>
   </div>
 
-  <!-- Customize Card Details Modal -->
+  <!-- Profile Customization Modal -->
   <div
     id="customizeModal"
     role="dialog"
@@ -560,7 +165,7 @@
     <div class="w-full max-w-lg rounded-3xl border border-slate-700/80 bg-slate-900 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
         <div>
-          <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-white">Customize Your Vizit Card</h2>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-white">Customize your profile</h2>
           <p class="text-xs text-slate-400">Preview live changes or export your ready-to-host <code class="text-cyan-300">index.html</code>.</p>
         </div>
         <button
@@ -651,7 +256,7 @@
     </div>
   </div>
 
-  <!-- Interactive Card Behavior, vCard Generator & Live Customizer -->
+  <!-- Portfolio interaction, contact export and profile customization -->
   <script>
     (function () {
       // 1. Default Profile State
@@ -670,7 +275,7 @@
       };
 
       // DOM References
-      const card = document.getElementById("vizitCard");
+      const banner = document.querySelector(".profile");
       const toast = document.getElementById("toast");
       const toastMessage = document.getElementById("toastMessage");
       let toastTimer = null;
@@ -688,61 +293,38 @@
         }, 2600);
       }
 
-      // 2. Subtle 3D Tilt & Cursor Spotlight Glow on Desktop Pointer Devices
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (card && !prefersReducedMotion) {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
+      // Keep the cursor spotlight without moving the page.
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      banner.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+        const rect = banner.getBoundingClientRect();
+        banner.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        banner.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        banner.setAttribute("data-spotlight", "");
+      });
+      banner.addEventListener("pointerleave", () => banner.removeAttribute("data-spotlight"));
 
-          card.style.setProperty("--mouse-x", `${x}px`);
-          card.style.setProperty("--mouse-y", `${y}px`);
+      // Keep the sidebar, breadcrumb, and visible panel in sync.
+      const tabs = [...document.querySelectorAll("[data-section]")];
+      const breadcrumb = document.getElementById("current-section");
 
-          // Subtle 3D tilt only on wider screens
-          if (window.innerWidth >= 768) {
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -2.5;
-            const rotateY = ((x - centerX) / centerX) * 2.5;
-            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      function showSection(id, focus = false) {
+        for (const tab of tabs) {
+          const active = tab.dataset.section === id;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+          if (active) {
+            tab.setAttribute("aria-current", "page");
+            breadcrumb.textContent = tab.textContent.trim();
+          } else {
+            tab.removeAttribute("aria-current");
           }
-        });
-
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
+        }
+        if (focus) document.getElementById(`heading-${id}`).focus();
       }
 
-      // 3. Tab Switching Logic
-      const tabButtons = document.querySelectorAll(".tab-btn");
-      const panels = {
-        overview: document.getElementById("panel-overview"),
-        architecture: document.getElementById("panel-architecture"),
-        connect: document.getElementById("panel-connect"),
-      };
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab");
-
-          tabButtons.forEach((b) => {
-            b.classList.remove("active-tab", "text-white", "bg-slate-800/60", "border-slate-700/70");
-            b.classList.add("text-slate-400", "border-transparent");
-          });
-
-          btn.classList.add("active-tab", "text-white", "bg-slate-800/60", "border-slate-700/70");
-          btn.classList.remove("text-slate-400", "border-transparent");
-
-          Object.entries(panels).forEach(([key, panel]) => {
-            if (key === target) {
-              panel.classList.remove("hidden");
-            } else {
-              panel.classList.add("hidden");
-            }
-          });
-        });
-      });
+      tabs.forEach((tab) => tab.addEventListener("click", () => showSection(tab.dataset.section)));
+      document.getElementById("viewArchitecture").addEventListener("click", () => showSection("architecture", true));
+      showSection("overview");
 
       // 4. Copy Email with Fallback
       const copyEmailBtn = document.getElementById("copyEmailBtn");
@@ -885,7 +467,7 @@
         syncStateFromForm();
         renderProfile();
         closeModal();
-        showToast("Vizit card updated");
+        showToast("Profile updated");
       });
 
       // Download a self-contained customized index.html with updated default state
