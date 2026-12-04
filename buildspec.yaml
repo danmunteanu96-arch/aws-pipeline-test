@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 26
+  build:
+    commands:
+      - test -s index.html
+      - node --check server.js
+
+artifacts:
+  files:
+    - index.html
+    - server.js
